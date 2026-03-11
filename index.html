@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Convenienza Carburante IT vs Slovenia</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --bg-2: #0e1628;
+      --panel: #121a2b;
+      --panel-2: #182238;
+      --panel-3: #10182a;
+      --text: #e8eefc;
+      --muted: #a8b4d1;
+      --border: #26324d;
+      --accent: #78a8ff;
+      --accent-2: #9bbdff;
+      --good: #1f9d55;
+      --bad: #d64545;
+      --warn: #d29b22;
+      --shadow: 0 10px 30px rgba(0,0,0,.25);
+      --radius: 18px;
+    }
+
+    body.light {
+      --bg: #f4f7fb;
+      --bg-2: #eaf0f8;
+      --panel: rgba(255,255,255,.92);
+      --panel-2: #f5f8fc;
+      --panel-3: #ffffff;
+      --text: #162033;
+      --muted: #5f6f8f;
+      --border: #d7e0ee;
+      --accent: #3c6fff;
+      --accent-2: #5d88ff;
+      --shadow: 0 12px 30px rgba(21,38,77,.08);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      transition: background .25s ease, color .25s ease;
+    }
+
+    body {
+      min-height: 100vh;
+    }
+
+    .app {
+      width: min(100%, 1100px);
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 12px;
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .hero {
+      padding: 20px;
+      margin-bottom: 16px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 12%, transparent);
+      border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
+      border-radius: 999px;
+      padding: 8px 10px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(28px, 6vw, 42px);
+      line-height: 1.05;
+    }
+
+    .subtitle {
+      margin: 12px 0 0;
+      color: var(--muted);
+      line-height: 1.5;
+      font-size: 15px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: 16px 16px 0;
+    }
+
+    .card-body {
+      padding: 16px;
+    }
+
+    .card h2 {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .hint {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    input {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      border-radius: 14px;
+      padding: 14px 14px;
+      font-size: 16px;
+      outline: none;
+      transition: border-color .15s ease, transform .15s ease, background .2s ease;
+    }
+
+    input:focus {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    button {
+      appearance: none;
+      border: none;
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform .15s ease, opacity .15s ease;
+    }
+
+    button:hover { transform: translateY(-1px); }
+    button:active { transform: translateY(0); }
+
+    .primary {
+      background: var(--accent);
+      color: #08101d;
+    }
+
+    .secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .summary {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .metric {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .metric .label {
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 8px;
+    }
+
+    .metric .value {
+      font-size: clamp(22px, 5vw, 30px);
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .value.good { color: #2db36b; }
+    .value.bad { color: #df5b5b; }
+    .value.warn { color: #d9a531; }
+
+    .callout {
+      margin-top: 12px;
+      background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 12%, transparent), color-mix(in srgb, var(--accent) 6%, transparent));
+      border: 1px solid color-mix(in srgb, var(--accent) 20%, transparent);
+      border-radius: 16px;
+      padding: 14px;
+      line-height: 1.5;
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    .chart-wrap {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      overflow: hidden;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .chart-caption {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .table-wrap {
+      overflow: auto;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 620px;
+      background: var(--panel-3);
+    }
+
+    th, td {
+      padding: 12px 10px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      font-size: 14px;
+    }
+
+    th:first-child, td:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 1;
+      background: color-mix(in srgb, var(--panel-2) 85%, var(--panel-3));
+      text-align: left;
+      font-weight: 700;
+    }
+
+    thead th {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: color-mix(in srgb, var(--panel-2) 70%, var(--panel-3));
+    }
+
+    thead th:first-child {
+      z-index: 3;
+    }
+
+    .legend {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .footer-note {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 720px) {
+      .app { padding: 12px; }
+      .hero, .card-body { padding: 14px; }
+      .card-header { padding: 14px 14px 0; }
+      .form-grid, .summary { grid-template-columns: 1fr; }
+      h1 { font-size: 30px; }
+      .subtitle { font-size: 14px; }
+      th, td { padding: 10px 8px; font-size: 13px; }
+      .topbar { justify-content: stretch; }
+      .theme-toggle { width: 100%; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <div class="topbar">
+      <button class="theme-toggle" id="themeToggle" type="button">🌙 Tema scuro</button>
+    </div>
+
+    <section class="hero">
+      <div class="eyebrow">⛽ Simulatore convenienza</div>
+      <h1>Italia vs Slovenia</h1>
+      <p class="subtitle">
+        Single page app pensata per mobile: inserisci i tuoi parametri, confronta il rifornimento in Italia con quello in Slovenia,
+        visualizza una heatmap e un grafico a linee, e ritrova tutto salvato automaticamente nel browser.
+      </p>
+    </section>
+
+    <div class="layout">
+      <section class="card">
+        <div class="card-header">
+          <h2>Parametri</h2>
+          <div class="hint">Puoi cambiare tutti i valori. I calcoli si aggiornano subito e vengono salvati in automatico.</div>
+        </div>
+        <div class="card-body">
+          <div class="form-grid">
+            <div class="field">
+              <label for="consumption">Consumo auto (km/l)</label>
+              <input id="consumption" type="number" step="0.1" value="16.5" />
+            </div>
+            <div class="field">
+              <label for="distance">Distanza distributore Slovenia, solo andata (km)</label>
+              <input id="distance" type="number" step="0.1" value="26.7" />
+            </div>
+            <div class="field">
+              <label for="liters">Litri del rifornimento abituale</label>
+              <input id="liters" type="number" step="1" value="35" />
+            </div>
+            <div class="field">
+              <label for="priceSl">Prezzo Slovenia (€/l)</label>
+              <input id="priceSl" type="number" step="0.001" value="1.44" />
+            </div>
+            <div class="field">
+              <label for="priceIt">Prezzo Italia lordo (€/l)</label>
+              <input id="priceIt" type="number" step="0.001" value="1.799" />
+            </div>
+            <div class="field">
+              <label for="contribution">Contributo regionale (€/l)</label>
+              <input id="contribution" type="number" step="0.001" value="0.17" />
+            </div>
+            <div class="field full">
+              <label>Intervallo prezzi Italia per heatmap e grafico</label>
+              <div class="form-grid">
+                <input id="priceMin" type="number" step="0.01" value="1.60" aria-label="Prezzo minimo Italia" />
+                <input id="priceMax" type="number" step="0.01" value="2.05" aria-label="Prezzo massimo Italia" />
+              </div>
+            </div>
+            <div class="field full">
+              <label>Step prezzi e litri per i grafici, lascia invariato se non hai preferenze</label>
+              <div class="form-grid">
+                <input id="priceStep" type="number" step="0.01" value="0.05" aria-label="Step prezzi Italia" />
+                <input id="litersStep" type="number" step="1" value="5" aria-label="Step litri" />
+              </div>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="primary" id="recalculateBtn" type="button">Ricalcola</button>
+            <button class="secondary" id="resetBtn" type="button">Ripristina valori iniziali</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <h2>Risultato rapido</h2>
+          <div class="hint">Sintesi del tuo caso attuale.</div>
+        </div>
+        <div class="card-body">
+          <div class="summary">
+            <div class="metric">
+              <div class="label">Prezzo Italia netto</div>
+              <div class="value" id="netItPrice">-</div>
+            </div>
+            <div class="metric">
+              <div class="label">Costo viaggio A/R</div>
+              <div class="value" id="tripCost">-</div>
+            </div>
+            <div class="metric">
+              <div class="label">Risparmio lordo sul rifornimento</div>
+              <div class="value" id="grossSaving">-</div>
+            </div>
+            <div class="metric">
+              <div class="label">Risparmio netto reale</div>
+              <div class="value" id="netSaving">-</div>
+            </div>
+          </div>
+          <div class="callout" id="verdict"></div>
+          <div class="footer-note" id="breakEven"></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <h2>Grafico a linee</h2>
+          <div class="hint">Mostra come cambia il risparmio netto al variare del prezzo Italia, mantenendo fissi gli altri parametri.</div>
+        </div>
+        <div class="card-body">
+          <div class="chart-wrap">
+            <canvas id="lineChart" width="960" height="420" aria-label="Grafico risparmio netto"></canvas>
+          </div>
+          <div class="chart-caption">
+            La linea orizzontale tratteggiata indica il punto di pareggio: sopra lo zero conviene Slovenia, sotto lo zero conviene Italia.
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <h2>Heatmap convenienza</h2>
+          <div class="hint">
+            Riga = litri riforniti, colonna = prezzo Italia lordo. Celle verdi = conviene Slovenia, rosse = meglio Italia.
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="table-wrap">
+            <table id="heatmapTable"></table>
+          </div>
+          <div class="legend">
+            <span class="pill"><span class="dot" style="background:#c44a4a"></span> Perdita</span>
+            <span class="pill"><span class="dot" style="background:#d2a53f"></span> Quasi pari</span>
+            <span class="pill"><span class="dot" style="background:#2f9f66"></span> Convenienza</span>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const STORAGE_KEY = 'fuel-savings-spa-state-v2';
+    const THEME_KEY = 'fuel-savings-spa-theme';
+
+    const defaults = {
+      consumption: 16.5,
+      distance: 26.7,
+      liters: 35,
+      priceSl: 1.44,
+      priceIt: 1.799,
+      contribution: 0.17,
+      priceMin: 1.60,
+      priceMax: 2.05,
+      priceStep: 0.05,
+      litersStep: 5
+    };
+
+    const els = {
+      consumption: document.getElementById('consumption'),
+      distance: document.getElementById('distance'),
+      liters: document.getElementById('liters'),
+      priceSl: document.getElementById('priceSl'),
+      priceIt: document.getElementById('priceIt'),
+      contribution: document.getElementById('contribution'),
+      priceMin: document.getElementById('priceMin'),
+      priceMax: document.getElementById('priceMax'),
+      priceStep: document.getElementById('priceStep'),
+      litersStep: document.getElementById('litersStep'),
+      netItPrice: document.getElementById('netItPrice'),
+      tripCost: document.getElementById('tripCost'),
+      grossSaving: document.getElementById('grossSaving'),
+      netSaving: document.getElementById('netSaving'),
+      verdict: document.getElementById('verdict'),
+      breakEven: document.getElementById('breakEven'),
+      heatmapTable: document.getElementById('heatmapTable'),
+      lineChart: document.getElementById('lineChart'),
+      recalculateBtn: document.getElementById('recalculateBtn'),
+      resetBtn: document.getElementById('resetBtn'),
+      themeToggle: document.getElementById('themeToggle')
+    };
+
+    function euro(value) {
+      return new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR' }).format(value);
+    }
+
+    function number(value, digits = 2) {
+      return new Intl.NumberFormat('it-IT', { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(value);
+    }
+
+    function getValues() {
+      return {
+        consumption: parseFloat(els.consumption.value) || 0,
+        distance: parseFloat(els.distance.value) || 0,
+        liters: parseFloat(els.liters.value) || 0,
+        priceSl: parseFloat(els.priceSl.value) || 0,
+        priceIt: parseFloat(els.priceIt.value) || 0,
+        contribution: parseFloat(els.contribution.value) || 0,
+        priceMin: parseFloat(els.priceMin.value) || 0,
+        priceMax: parseFloat(els.priceMax.value) || 0,
+        priceStep: parseFloat(els.priceStep.value) || 0.05,
+        litersStep: parseFloat(els.litersStep.value) || 5
+      };
+    }
+
+    function applyValues(values) {
+      Object.entries(values).forEach(([key, value]) => {
+        if (els[key]) {
+          els[key].value = value;
+        }
+      });
+    }
+
+    function loadSavedState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        applyValues({ ...defaults, ...parsed });
+      } catch (error) {
+        console.warn('Impossibile leggere lo stato salvato', error);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(getValues()));
+      } catch (error) {
+        console.warn('Impossibile salvare lo stato', error);
+      }
+    }
+
+    function loadTheme() {
+      const saved = localStorage.getItem(THEME_KEY);
+      const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+      const theme = saved || (prefersLight ? 'light' : 'dark');
+      setTheme(theme);
+    }
+
+    function setTheme(theme) {
+      document.body.classList.toggle('light', theme === 'light');
+      localStorage.setItem(THEME_KEY, theme);
+      els.themeToggle.textContent = theme === 'light' ? '🌞 Tema chiaro' : '🌙 Tema scuro';
+      drawLineChart();
+    }
+
+    function toggleTheme() {
+      const isLight = document.body.classList.contains('light');
+      setTheme(isLight ? 'dark' : 'light');
+    }
+
+    function compute(v) {
+      const netItPrice = v.priceIt - v.contribution;
+      const tripLiters = v.consumption > 0 ? (v.distance * 2) / v.consumption : 0;
+      const tripCost = tripLiters * v.priceSl;
+      const grossSaving = (netItPrice - v.priceSl) * v.liters;
+      const netSaving = grossSaving - tripCost;
+      const priceDelta = netItPrice - v.priceSl;
+      const breakEvenLiters = priceDelta > 0 ? tripCost / priceDelta : Infinity;
+      const breakEvenItPriceGross = v.priceSl + v.contribution + (tripCost / Math.max(v.liters, 0.0001));
+
+      return {
+        netItPrice,
+        tripLiters,
+        tripCost,
+        grossSaving,
+        netSaving,
+        breakEvenLiters,
+        breakEvenItPriceGross
+      };
+    }
+
+    function setMetric(el, value, mode) {
+      el.textContent = value;
+      el.classList.remove('good', 'bad', 'warn');
+      if (mode) el.classList.add(mode);
+    }
+
+    function verdictText(netSaving) {
+      if (netSaving > 2) return 'good';
+      if (netSaving >= -2 && netSaving <= 2) return 'warn';
+      return 'bad';
+    }
+
+    function updateSummary() {
+      const values = getValues();
+      const result = compute(values);
+
+      setMetric(els.netItPrice, euro(result.netItPrice) + '/l');
+      setMetric(els.tripCost, euro(result.tripCost));
+      setMetric(els.grossSaving, euro(result.grossSaving), result.grossSaving >= 0 ? 'good' : 'bad');
+      setMetric(els.netSaving, euro(result.netSaving), verdictText(result.netSaving));
+
+      let verdict = '';
+      if (result.netSaving > 2) {
+        verdict = `Con questi numeri ti conviene andare in Slovenia: il vantaggio reale è di circa <strong>${euro(result.netSaving)}</strong> per rifornimento.`;
+      } else if (result.netSaving >= -2 && result.netSaving <= 2) {
+        verdict = `Se ci vai apposta, sei quasi in pari: il risultato reale è <strong>${euro(result.netSaving)}</strong>. Conviene soprattutto se sei già di passaggio.`;
+      } else {
+        verdict = `Andarci solo per fare benzina non conviene: il bilancio reale è <strong>${euro(result.netSaving)}</strong>.`;
+      }
+      els.verdict.innerHTML = verdict;
+
+      const litersText = Number.isFinite(result.breakEvenLiters)
+        ? `${number(result.breakEvenLiters, 1)} litri`
+        : 'non raggiungibile con questi prezzi';
+
+      els.breakEven.innerHTML = `
+        Punto di pareggio con i litri: <strong>${litersText}</strong>.<br>
+        Punto di pareggio con ${number(values.liters, 0)} litri: prezzo Italia lordo di circa <strong>${euro(result.breakEvenItPriceGross)}/l</strong>.
+      `;
+    }
+
+    function colorForValue(value) {
+      if (value < -4) return '#8e2f3a';
+      if (value < -2) return '#b44141';
+      if (value < 0) return '#ca6a47';
+      if (value < 2) return '#b5903c';
+      if (value < 4) return '#5a9a45';
+      return '#2f9f66';
+    }
+
+    function buildRange(min, max, step) {
+      const result = [];
+      if (step <= 0 || max < min) return result;
+      for (let v = min; v <= max + 0.0001; v += step) {
+        result.push(Number(v.toFixed(3)));
+      }
+      return result;
+    }
+
+    function renderHeatmap() {
+      const v = getValues();
+      const priceRange = buildRange(v.priceMin, v.priceMax, v.priceStep);
+      const litersMin = Math.max(v.litersStep, 5);
+      const litersMax = Math.max(v.liters + 15, litersMin);
+      const litersRange = buildRange(litersMin, litersMax, v.litersStep);
+
+      const table = els.heatmapTable;
+      table.innerHTML = '';
+
+      const thead = document.createElement('thead');
+      const headRow = document.createElement('tr');
+      const corner = document.createElement('th');
+      corner.textContent = 'Litri / Prezzo IT';
+      headRow.appendChild(corner);
+
+      priceRange.forEach(price => {
+        const th = document.createElement('th');
+        th.textContent = number(price, 2);
+        headRow.appendChild(th);
+      });
+      thead.appendChild(headRow);
+      table.appendChild(thead);
+
+      const tbody = document.createElement('tbody');
+      litersRange.forEach(liters => {
+        const row = document.createElement('tr');
+        const label = document.createElement('td');
+        label.textContent = number(liters, 0) + ' L';
+        row.appendChild(label);
+
+        priceRange.forEach(priceIt => {
+          const cell = document.createElement('td');
+          const result = compute({ ...v, liters, priceIt });
+          cell.textContent = number(result.netSaving, 1) + '€';
+          cell.style.background = colorForValue(result.netSaving);
+          cell.style.color = '#f7fbff';
+          cell.title = `Litri: ${liters} | Prezzo IT: ${priceIt} €/l | Risparmio netto: ${number(result.netSaving, 2)} €`;
+          row.appendChild(cell);
+        });
+
+        tbody.appendChild(row);
+      });
+      table.appendChild(tbody);
+    }
+
+    function getThemeColors() {
+      const styles = getComputedStyle(document.body);
+      return {
+        text: styles.getPropertyValue('--text').trim(),
+        muted: styles.getPropertyValue('--muted').trim(),
+        border: styles.getPropertyValue('--border').trim(),
+        accent: styles.getPropertyValue('--accent').trim(),
+        accent2: styles.getPropertyValue('--accent-2').trim(),
+        panel2: styles.getPropertyValue('--panel-2').trim()
+      };
+    }
+
+    function drawLineChart() {
+      const canvas = els.lineChart;
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const v = getValues();
+      const prices = buildRange(v.priceMin, v.priceMax, v.priceStep);
+      if (!prices.length) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        return;
+      }
+
+      const points = prices.map(priceIt => ({
+        priceIt,
+        saving: compute({ ...v, priceIt }).netSaving
+      }));
+
+      const colors = getThemeColors();
+      const dpr = window.devicePixelRatio || 1;
+      const cssWidth = canvas.clientWidth || 960;
+      const cssHeight = Math.min(420, Math.max(280, Math.round(cssWidth * 0.48)));
+      canvas.width = Math.round(cssWidth * dpr);
+      canvas.height = Math.round(cssHeight * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const width = cssWidth;
+      const height = cssHeight;
+      ctx.clearRect(0, 0, width, height);
+
+      const padding = { top: 20, right: 18, bottom: 42, left: 48 };
+      const chartW = width - padding.left - padding.right;
+      const chartH = height - padding.top - padding.bottom;
+
+      const valuesOnly = points.map(p => p.saving).concat([0]);
+      const minY = Math.min(...valuesOnly);
+      const maxY = Math.max(...valuesOnly);
+      const span = Math.max(1, maxY - minY);
+      const chartMinY = minY - span * 0.12;
+      const chartMaxY = maxY + span * 0.12;
+
+      const xFor = i => padding.left + (i / Math.max(points.length - 1, 1)) * chartW;
+      const yFor = value => padding.top + (1 - (value - chartMinY) / (chartMaxY - chartMinY)) * chartH;
+
+      ctx.strokeStyle = colors.border;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      for (let i = 0; i <= 4; i++) {
+        const y = padding.top + (chartH / 4) * i;
+        ctx.moveTo(padding.left, y);
+        ctx.lineTo(width - padding.right, y);
+      }
+      ctx.stroke();
+
+      ctx.setLineDash([6, 6]);
+      ctx.strokeStyle = colors.muted;
+      const zeroY = yFor(0);
+      ctx.beginPath();
+      ctx.moveTo(padding.left, zeroY);
+      ctx.lineTo(width - padding.right, zeroY);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      const gradient = ctx.createLinearGradient(0, padding.top, 0, padding.top + chartH);
+      gradient.addColorStop(0, colors.accent2);
+      gradient.addColorStop(1, colors.accent);
+      ctx.strokeStyle = gradient;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      points.forEach((point, index) => {
+        const x = xFor(index);
+        const y = yFor(point.saving);
+        if (index === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+
+      points.forEach((point, index) => {
+        const x = xFor(index);
+        const y = yFor(point.saving);
+        ctx.fillStyle = point.saving >= 0 ? '#2f9f66' : '#c44a4a';
+        ctx.beginPath();
+        ctx.arc(x, y, 3, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      ctx.fillStyle = colors.muted;
+      ctx.font = '12px Inter, system-ui, sans-serif';
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
+      for (let i = 0; i <= 4; i++) {
+        const value = chartMaxY - ((chartMaxY - chartMinY) / 4) * i;
+        const y = padding.top + (chartH / 4) * i;
+        ctx.fillText(number(value, 1) + '€', padding.left - 8, y);
+      }
+
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+      points.forEach((point, index) => {
+        const labelEvery = Math.max(1, Math.ceil(points.length / 6));
+        if (index % labelEvery !== 0 && index !== points.length - 1) return;
+        ctx.fillText(number(point.priceIt, 2), xFor(index), height - padding.bottom + 10);
+      });
+
+      ctx.fillStyle = colors.text;
+      ctx.font = '600 12px Inter, system-ui, sans-serif';
+      ctx.fillText('Prezzo Italia lordo (€/l)', padding.left + chartW / 2, height - 8);
+
+      ctx.save();
+      ctx.translate(14, padding.top + chartH / 2);
+      ctx.rotate(-Math.PI / 2);
+      ctx.fillText('Risparmio netto (€)', 0, 0);
+      ctx.restore();
+    }
+
+    function recalculate() {
+      updateSummary();
+      renderHeatmap();
+      drawLineChart();
+      saveState();
+    }
+
+    function reset() {
+      applyValues(defaults);
+      saveState();
+      recalculate();
+    }
+
+    [
+      els.consumption,
+      els.distance,
+      els.liters,
+      els.priceSl,
+      els.priceIt,
+      els.contribution,
+      els.priceMin,
+      els.priceMax,
+      els.priceStep,
+      els.litersStep
+    ].forEach(input => {
+      input.addEventListener('input', recalculate);
+    });
+
+    els.recalculateBtn.addEventListener('click', recalculate);
+    els.resetBtn.addEventListener('click', reset);
+    els.themeToggle.addEventListener('click', toggleTheme);
+    window.addEventListener('resize', drawLineChart);
+
+    loadSavedState();
+    loadTheme();
+    recalculate();
+  </script>
+</body>
+</html>
