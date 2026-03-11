@@ -377,9 +377,9 @@
 
     <section class="hero">
       <div class="eyebrow">⛽ Simulatore convenienza</div>
-      <h1>Italia vs Slovenia</h1>
+      <h1>FVG vs Slovenia</h1>
       <p class="subtitle">
-        Single page app pensata per mobile: inserisci i tuoi parametri, confronta il rifornimento in Italia con quello in Slovenia,
+        Single page app pensata per mobile: inserisci i tuoi parametri, confronta il rifornimento in FVG con quello in Slovenia,
         visualizza una heatmap e un grafico a linee, e ritrova tutto salvato automaticamente nel browser.
       </p>
     </section>
@@ -409,7 +409,7 @@
               <input id="priceSl" type="number" step="0.001" value="1.44" />
             </div>
             <div class="field">
-              <label for="priceIt">Prezzo Italia lordo (€/l)</label>
+              <label for="priceIt">Prezzo FVG lordo (€/l)</label>
               <input id="priceIt" type="number" step="0.001" value="1.799" />
             </div>
             <div class="field">
@@ -417,16 +417,16 @@
               <input id="contribution" type="number" step="0.001" value="0.17" />
             </div>
             <div class="field full">
-              <label>Intervallo prezzi Italia per heatmap e grafico</label>
+              <label>Intervallo prezzi FVG per heatmap e grafico</label>
               <div class="form-grid">
-                <input id="priceMin" type="number" step="0.01" value="1.60" aria-label="Prezzo minimo Italia" />
-                <input id="priceMax" type="number" step="0.01" value="2.05" aria-label="Prezzo massimo Italia" />
+                <input id="priceMin" type="number" step="0.01" value="1.60" aria-label="Prezzo minimo FVG" />
+                <input id="priceMax" type="number" step="0.01" value="2.05" aria-label="Prezzo massimo FVG" />
               </div>
             </div>
             <div class="field full">
               <label>Step prezzi e litri per i grafici, lascia invariato se non hai preferenze</label>
               <div class="form-grid">
-                <input id="priceStep" type="number" step="0.01" value="0.05" aria-label="Step prezzi Italia" />
+                <input id="priceStep" type="number" step="0.01" value="0.05" aria-label="Step prezzi FVG" />
                 <input id="litersStep" type="number" step="1" value="5" aria-label="Step litri" />
               </div>
             </div>
@@ -446,7 +446,7 @@
         <div class="card-body">
           <div class="summary">
             <div class="metric">
-              <div class="label">Prezzo Italia netto</div>
+              <div class="label">Prezzo FVG netto</div>
               <div class="value" id="netItPrice">-</div>
             </div>
             <div class="metric">
@@ -470,14 +470,14 @@
       <section class="card">
         <div class="card-header">
           <h2>Grafico a linee</h2>
-          <div class="hint">Mostra come cambia il risparmio netto al variare del prezzo Italia, mantenendo fissi gli altri parametri.</div>
+          <div class="hint">Mostra come cambia il risparmio netto al variare del prezzo FVG, mantenendo fissi gli altri parametri.</div>
         </div>
         <div class="card-body">
           <div class="chart-wrap">
             <canvas id="lineChart" width="960" height="420" aria-label="Grafico risparmio netto"></canvas>
           </div>
           <div class="chart-caption">
-            La linea orizzontale tratteggiata indica il punto di pareggio: sopra lo zero conviene Slovenia, sotto lo zero conviene Italia.
+            La linea orizzontale tratteggiata indica il punto di pareggio: sopra lo zero conviene Slovenia, sotto lo zero conviene FVG.
           </div>
         </div>
       </section>
@@ -486,7 +486,7 @@
         <div class="card-header">
           <h2>Heatmap convenienza</h2>
           <div class="hint">
-            Riga = litri riforniti, colonna = prezzo Italia lordo. Celle verdi = conviene Slovenia, rosse = meglio Italia.
+            Riga = litri riforniti, colonna = prezzo FVG lordo. Celle verdi = conviene Slovenia, rosse = meglio FVG.
           </div>
         </div>
         <div class="card-body">
@@ -671,7 +671,7 @@
 
       els.breakEven.innerHTML = `
         Punto di pareggio con i litri: <strong>${litersText}</strong>.<br>
-        Punto di pareggio con ${number(values.liters, 0)} litri: prezzo Italia lordo di circa <strong>${euro(result.breakEvenItPriceGross)}/l</strong>.
+        Punto di pareggio con ${number(values.liters, 0)} litri: prezzo FVG lordo di circa <strong>${euro(result.breakEvenItPriceGross)}/l</strong>.
       `;
     }
 
@@ -855,7 +855,7 @@
 
       ctx.fillStyle = colors.text;
       ctx.font = '600 12px Inter, system-ui, sans-serif';
-      ctx.fillText('Prezzo Italia lordo (€/l)', padding.left + chartW / 2, height - 8);
+      ctx.fillText('Prezzo FVG lordo (€/l)', padding.left + chartW / 2, height - 8);
 
       ctx.save();
       ctx.translate(14, padding.top + chartH / 2);
